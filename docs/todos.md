@@ -44,14 +44,15 @@ The frontend can begin its shell, routing, environment, and login setup after th
 
 ## 2. Scaffold the Vite frontend foundation
 
-- [ ] Create the React, Vite, and strict TypeScript project with pnpm.
-- [ ] Add Tailwind CSS and shadcn/ui setup.
-- [ ] Add React Router.
-- [ ] Create `src/lib/env.ts`, `src/lib/supabase.ts`, `src/lib/http.ts`, and `src/lib/api.ts`.
-- [ ] Add the `@/*` import alias.
-- [ ] Configure API error types and network-versus-HTTP error handling.
-- [ ] Add a basic signed-out and signed-in app shell.
-- [ ] Verify TypeScript and lint checks pass.
+- [x] Create the React, Vite, and strict TypeScript project with pnpm.
+- [x] Configure Tailwind CSS v4 and `@/*` alias for shadcn/ui.
+- [x] Initialize shadcn/ui with its CLI.
+- [x] Add React Router.
+- [x] Create `src/lib/env.ts`, `src/lib/supabase.ts`, `src/lib/http.ts`, and `src/lib/api.ts`.
+- [x] Add the `@/*` import alias.
+- [x] Configure API error types and network-versus-HTTP error handling.
+- [x] Add a basic signed-out and signed-in app shell.
+- [x] Verify TypeScript and lint checks pass.
 
 **Exit criterion:** the frontend starts locally and can validate all required environment variables.
 
