@@ -8,6 +8,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.api.chat import router as chat_router
+from app.database.session import engine
 
 
 def configure_logging() -> None:
@@ -30,6 +32,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     logger = structlog.get_logger("document_copilot")
     logger.info("application_starting")
     yield
+    await engine.dispose()
     logger.info("application_stopping")
 
 
@@ -41,6 +44,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.state.settings = settings
+app.include_router(chat_router)
 
 app.add_middleware(
     CORSMiddleware,

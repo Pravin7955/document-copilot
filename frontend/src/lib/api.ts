@@ -12,6 +12,16 @@ export interface ThreadMessage {
   role: 'user' | 'assistant'
   content: string
   created_at: string
+  usage_metadata: Record<string, unknown> | null
+  citations: MessageCitation[]
+}
+
+export interface MessageCitation {
+  id: string
+  citation_index: number
+  chunk_id: string
+  excerpt: string
+  metadata: Record<string, unknown>
 }
 
 export interface ThreadDetail extends ThreadSummary {

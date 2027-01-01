@@ -87,17 +87,17 @@ The frontend can begin its shell, routing, environment, and login setup after th
 
 ## 5. Implement chat persistence APIs
 
-- [ ] Add routes for listing, creating, loading, and deleting chat threads.
-- [ ] Add route models for thread and message payloads.
-- [ ] Persist user messages and final assistant messages in order.
-- [ ] Persist normalized citation records with assistant messages.
-- [ ] Persist usage metadata where it is available.
-- [ ] Derive every chat record's owner from the authenticated user, never from client-supplied user IDs.
-- [ ] Return `403` when a user requests another user's thread.
-- [ ] Prevent a user from reading, modifying, or deleting another user's data.
-- [ ] Add `404` handling for missing threads and documents.
-- [ ] Add `422` handling for invalid request payloads.
-- [ ] Add focused database unit or integration tests.
+- [x] Add routes for listing, creating, loading, and deleting chat threads.
+- [x] Add route models for thread and message payloads.
+- [x] Persist user messages and final assistant messages in order.
+- [x] Persist normalized citation records with assistant messages.
+- [x] Persist usage metadata where it is available.
+- [x] Derive every chat record's owner from the authenticated user, never from client-supplied user IDs.
+- [x] Return `403` when a user requests another user's thread.
+- [x] Prevent a user from reading, modifying, or deleting another user's data.
+- [x] Add `404` handling for missing threads.
+- [x] Add `422` handling for invalid request payloads.
+- [x] Add focused database unit or integration tests.
 
 **Exit criterion:** an authenticated user can create a thread, reload it, and see its messages after a backend restart.
 
@@ -170,6 +170,7 @@ The frontend can begin its shell, routing, environment, and login setup after th
 - [ ] Render text, loading state, streaming status, and errors.
 - [ ] Render citations with filing, date, company, and page or section.
 - [ ] Add one-click source passage expansion or source navigation.
+- [ ] Add an authenticated source-document or passage read API and return `404` for missing documents or passages.
 - [ ] Add empty chat and no-retrieval-evidence states.
 - [ ] Render friendly network, authentication, and server failures.
 - [ ] Verify responsive layout and keyboard behavior manually.

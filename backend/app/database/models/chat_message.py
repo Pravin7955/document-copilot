@@ -47,5 +47,7 @@ class ChatMessage(Base):
 
     thread: Mapped[ChatThread] = relationship(back_populates="messages")
     citations: Mapped[list[MessageCitation]] = relationship(
-        back_populates="message", cascade="all, delete-orphan"
+        back_populates="message",
+        cascade="all, delete-orphan",
+        order_by="MessageCitation.citation_index",
     )
