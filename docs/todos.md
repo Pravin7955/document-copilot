@@ -58,16 +58,16 @@ The frontend can begin its shell, routing, environment, and login setup after th
 
 ## 3. Create the database schema
 
-- [ ] Initialize SQLAlchemy and Alembic in `backend/`.
-- [ ] Add SQLAlchemy models for profiles, chat threads, chat messages, message citations, source documents, and document chunks.
-- [ ] Add chunk metadata for ticker, company, filing type, filing date, year, accession number, page, section, and source offsets.
-- [ ] Add an `embedding vector(1536)` column or the selected embedding model's exact dimensions.
-- [ ] Add generated or maintained full-text search vectors.
-- [ ] Create HNSW/GIN indexes and required Supabase/Postgres operations explicitly in migrations.
-- [ ] Enable and configure row-level security policies for user-owned chat data.
-- [ ] Add foreign keys and cascade behavior for user chat records.
-- [ ] Generate and review the initial Alembic migration.
-- [ ] Apply it using the Supabase direct/session database URL.
+- [x] Initialize SQLAlchemy and Alembic in `backend/`.
+- [x] Add SQLAlchemy models for users, chat threads, chat messages, message citations, source documents, and document chunks.
+- [x] Add chunk metadata for ticker, company, filing type, filing date, year, accession number, page, section, and source offsets.
+- [x] Add an `embedding vector(1536)` column or the selected embedding model's exact dimensions.
+- [x] Add generated or maintained full-text search vectors.
+- [x] Create HNSW/GIN indexes and required Supabase/Postgres operations explicitly in migrations.
+- [x] Enable and configure row-level security policies for user-owned chat data.
+- [x] Add foreign keys and cascade behavior for user chat records.
+- [x] Generate and review the initial Alembic migration.
+- [x] Apply it using the Supabase direct/session database URL.
 
 **Exit criterion:** a clean database upgrade creates every table and index, and a clean downgrade or rebuild is understood and repeatable.
 

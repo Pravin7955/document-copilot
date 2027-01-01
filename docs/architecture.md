@@ -162,7 +162,14 @@ backend/app/
 │   └── validator.py            # Ensures citations map to retrieved passages
 └── database/
     ├── supabase.py             # Supabase client construction
-    ├── models.py               # SQLAlchemy table models used by Alembic autogenerate
+    ├── base.py                 # Shared SQLAlchemy declarative base
+    ├── models/                 # One SQLAlchemy model per module; imported for Alembic metadata
+    │   ├── user.py
+    │   ├── chat_thread.py
+    │   ├── chat_message.py
+    │   ├── message_citation.py
+    │   ├── source_document.py
+    │   └── document_chunk.py
     ├── chats.py                # Chat, thread, message, and citation persistence
     └── documents.py            # Source document, chunk, embedding, and search queries
 ```
@@ -272,7 +279,7 @@ Streaming responsibilities:
 
 Supabase tables should be small and product-oriented:
 
-- `profiles`: one row per authenticated user, keyed by Supabase `auth.users.id`.
+- `users`: one row per authenticated user, keyed by Supabase `auth.users.id`.
 - `chat_threads`: thread metadata, owner, title, timestamps.
 - `chat_messages`: user and assistant messages in order, with AI SDK-compatible message JSON where useful.
 - `message_citations`: normalized citation records linked to assistant messages.
@@ -289,7 +296,7 @@ Supabase tables should be small and product-oriented:
 - embedding vector
 - generated `tsvector` for full-text search
 - token count
-- metadata JSON for ticker, company, filing type, filing date, year, accession number, page, section, and source offsets
+- JSONB `metadata` with ticker, company, filing type, ISO filing date, year, accession number, nullable page and section, and `source_start`/`source_end` character offsets into the normalized Markdown. The offsets use a half-open range: `[source_start, source_end)`.
 
 Hybrid retrieval runs two bounded queries against `document_chunks`: a semantic `pgvector` query and a Postgres full-text query. The backend fuses those ranked lists with Reciprocal Rank Fusion, then fetches the selected chunks and neighboring context for grounding.
 
@@ -299,7 +306,7 @@ Database schema changes are managed from the backend with SQLAlchemy models and 
 
 The workflow is:
 
-1. Update SQLAlchemy models in `app/database/models.py`.
+1. Update the relevant SQLAlchemy model module under `app/database/models/`.
 2. Generate a candidate migration with `uv run alembic revision --autogenerate -m "<change>"`.
 3. Review the generated migration file in `backend/alembic/versions/`.
 4. Add explicit migration operations for Postgres/Supabase features that autogenerate cannot infer reliably.
