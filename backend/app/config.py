@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     supabase_anon_key: str
     supabase_service_role_key: str
     database_url: str
+    allowed_email_domain: str | None = None
 
     openai_api_key: str | None = None
     openai_embedding_model: str = "text-embedding-3-small"
@@ -45,6 +46,17 @@ class Settings(BaseSettings):
         return self
     
     allowed_origins: Annotated[list[str], NoDecode]
+
+    @field_validator("allowed_email_domain", mode="before")
+    @classmethod
+    def normalize_allowed_email_domain(cls, value: str | None) -> str | None:
+        if value is None or not value.strip():
+            return None
+
+        domain = value.strip().casefold()
+        if "@" in domain:
+            raise ValueError("ALLOWED_EMAIL_DOMAIN must be a domain without @")
+        return domain
 
     @field_validator("allowed_origins", mode="before")
     @classmethod

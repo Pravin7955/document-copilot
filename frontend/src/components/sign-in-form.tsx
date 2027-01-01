@@ -1,22 +1,39 @@
 import { useState, type FormEvent } from 'react'
+import type { Session } from '@supabase/supabase-js'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 
-export function SignInForm() {
+interface SignInFormProps {
+  onAuthenticated: (session: Session) => void
+}
+
+interface RedirectState {
+  from?: { pathname?: string }
+}
+
+export function SignInForm({ onAuthenticated }: SignInFormProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const returnTo = (location.state as RedirectState | null)?.from?.pathname ?? '/'
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setErrorMessage(null)
     setIsSubmitting(true)
 
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
     setIsSubmitting(false)
 
     if (error) setErrorMessage(error.message)
+    else if (data.session) {
+      onAuthenticated(data.session)
+      navigate(returnTo, { replace: true })
+    }
   }
 
   return (
@@ -58,6 +75,12 @@ export function SignInForm() {
             {isSubmitting ? 'Signing in…' : 'Sign in'}
           </Button>
         </form>
+        <p className="mt-5 text-center text-sm text-muted-foreground">
+          New to Document Copilot?{' '}
+          <Link className="font-medium text-primary underline-offset-4 hover:underline" to="/signup">
+            Create an account
+          </Link>
+        </p>
       </section>
     </main>
   )

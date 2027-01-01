@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
+import { Link } from 'react-router-dom'
 
 interface AppShellProps {
   email: string
@@ -14,7 +15,7 @@ export function AppShell({ email }: AppShellProps) {
   return (
     <div className="flex min-h-svh bg-background text-foreground">
       <aside className="hidden w-64 shrink-0 border-r bg-muted/20 p-5 sm:block">
-        <a className="text-sm font-semibold tracking-wide" href="/">DOCUMENT COPILOT</a>
+        <Link className="text-sm font-semibold tracking-wide" to="/">DOCUMENT COPILOT</Link>
         <div className="mt-10 rounded-lg border bg-card px-3 py-2.5 text-sm font-medium">Research workspace</div>
       </aside>
       <main className="flex min-w-0 flex-1 flex-col">

@@ -73,18 +73,17 @@ The frontend can begin its shell, routing, environment, and login setup after th
 
 ## 4. Add authentication
 
-- [ ] Add the Supabase browser auth client.
-- [ ] Implement email login and sign-out.
-- [ ] Redirect signed-out users to login.
-- [ ] Add `Authorization: Bearer <supabase_access_token>` to backend API calls.
-- [ ] Implement `get_current_user` in FastAPI.
-- [ ] Reject missing, expired, or invalid tokens with `401`.
-- [ ] Derive user identity and email from the verified token.
-- [ ] Attach every chat record to the authenticated user.
-- [ ] Return `403` when a user requests another user's thread.
-- [ ] Test protected routes without valid credentials.
+- [x] Add the Supabase browser auth client.
+- [x] Implement email sign-up, login, sign-out, and email-confirmation feedback.
+- [x] Redirect signed-out users to login and protect app routes.
+- [x] Add `Authorization: Bearer <supabase_access_token>` to backend API calls.
+- [x] Implement `get_current_user` in FastAPI.
+- [x] Reject missing, expired, or invalid tokens with `401`.
+- [x] Derive user identity and email from the verified token; enforce the optional email-domain setting.
+- [x] Configure hosted Supabase Auth sign-up, email confirmation, redirect URLs, and the optional domain hook.
+- [x] Test protected routes without valid credentials.
 
-**Exit criterion:** only authenticated Driftwood users can read or create their own chats.
+**Exit criterion:** users can sign up and sign in, and only confirmed users matching the configured domain can pass protected backend routes. An empty domain setting allows any confirmed email domain.
 
 ## 5. Implement chat persistence APIs
 
@@ -93,6 +92,8 @@ The frontend can begin its shell, routing, environment, and login setup after th
 - [ ] Persist user messages and final assistant messages in order.
 - [ ] Persist normalized citation records with assistant messages.
 - [ ] Persist usage metadata where it is available.
+- [ ] Derive every chat record's owner from the authenticated user, never from client-supplied user IDs.
+- [ ] Return `403` when a user requests another user's thread.
 - [ ] Prevent a user from reading, modifying, or deleting another user's data.
 - [ ] Add `404` handling for missing threads and documents.
 - [ ] Add `422` handling for invalid request payloads.

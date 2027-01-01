@@ -4,14 +4,21 @@ import { getAccessToken } from '@/lib/supabase'
 const REQUEST_TIMEOUT_MS = 30_000
 
 export class ApiError extends Error {
+  readonly status: number | null
+  readonly isNetworkError: boolean
+  readonly details?: unknown
+
   constructor(
     message: string,
-    readonly status: number | null,
-    readonly isNetworkError: boolean,
-    readonly details?: unknown,
+    status: number | null,
+    isNetworkError: boolean,
+    details?: unknown,
   ) {
     super(message)
     this.name = 'ApiError'
+    this.status = status
+    this.isNetworkError = isNetworkError
+    this.details = details
   }
 }
 

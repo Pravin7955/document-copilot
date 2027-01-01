@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 import { AppShell } from '@/components/app-shell'
+import { RequireAuth } from '@/components/require-auth'
 import { SignInForm } from '@/components/sign-in-form'
+import { SignUpForm } from '@/components/sign-up-form'
 import { supabase } from '@/lib/supabase'
 
 function App() {
@@ -36,7 +39,36 @@ function App() {
     )
   }
 
-  return session ? <AppShell email={session.user.email ?? ''} /> : <SignInForm />
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/login"
+          element={
+            session ? (
+              <Navigate to="/" replace />
+            ) : (
+              <SignInForm onAuthenticated={setSession} />
+            )
+          }
+        />
+        <Route
+          path="/signup"
+          element={
+            session ? (
+              <Navigate to="/" replace />
+            ) : (
+              <SignUpForm onAuthenticated={setSession} />
+            )
+          }
+        />
+        <Route element={<RequireAuth session={session} />}>
+          <Route path="/" element={<AppShell email={session?.user.email ?? ''} />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
 }
 
 export default App
